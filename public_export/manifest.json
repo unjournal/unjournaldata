@@ -19,8 +19,8 @@
         "publication_status",
         "source_main"
       ],
-      "rows": 365,
-      "sha256": "7b9089cf68374a804123aa0b442844d18aaab61323344985095c070e5ca6a9a6"
+      "rows": 367,
+      "sha256": "f4d125f99bd1eeb425472ecb4f230ed38832e0ee2e8b8b27740112b93c09726c"
     },
     "rsx_evalr_rating.csv": {
       "columns": [
