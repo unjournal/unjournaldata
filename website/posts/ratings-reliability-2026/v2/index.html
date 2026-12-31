@@ -147,8 +147,8 @@ footer{font-family:var(--font-ui);font-size:.82rem;color:var(--muted);margin-top
 <li><strong>The "should" and "will" journal-tier answers are often identical, but this may partly be a data artifact.</strong> 61% of evaluations entered in 2024 give the same number to both, against 25% of those entered in 2025. Both questions remain on the form, and we think both should stay.
 <details><summary>More</summary><p>On average, "should" (merit) and "will" (prediction) are almost the same number. The 2024 entries were mostly older evaluations transferred from PubPub, so we're checking whether one value was sometimes copied into the other. Section <a href="#tiers">6</a>.</p></details></li>
 
-<li><strong>There are some fixable data problems.</strong> The three most recent evaluation packages (May to September 2026) are missing from the ratings data. Twelve ratings have an impossible interval (midpoint outside its own interval). Since 2025 the "real-world relevance" field almost always equals the "global relevance" field, which looks like an import artifact. And the "within-rater" correlations in our 2025 post partly pooled different people.
-<details><summary>Why this matters</summary><p>None of these is large, but some quietly bias analyses. Treating two copies of one field as two questions inflates their correlation, and grouping by "Evaluator 1" across papers mixes different people. Section <a href="#data">2</a>.</p></details></li>
+<li><strong>Which corrections affected these results?</strong> The analysis includes the recovered ratings and removes duplicate entries. Some published intervals still have inconsistent bounds. <a href="#data">See the correction record</a>.
+<details><summary>Which comparisons need care?</summary><p>Both current evaluation forms ask a single question about relevance to global priorities. Treating a repeated value as a second judgment can inflate agreement. Anonymous labels are local to each paper, so matching labels across papers cannot establish that the same person rated both.</p></details></li>
 
 <li><strong>Frontier LLMs agree with a single human evaluator about as well as a second human does on overall, methods and journal tier.</strong> They are not on the same scale as humans, though. GPT-5 Pro rates about 6 points higher and compresses its ratings; Claude Opus 4.6 rates about 8 lower. All the models we tested disagree with humans on open science.
 <details><summary>How we compared</summary><p>For papers with two human evaluations, we compared how well a model's rating tracks one randomly chosen human, with how well the other human does (rank correlation, averaged over 200 random choices). This is fairer than comparing a model with the human <em>average</em>, which is easier to track. Section <a href="#llm">9</a>.</p></details></li>
@@ -163,7 +163,7 @@ footer{font-family:var(--font-ui);font-size:.82rem;color:var(--muted);margin-top
 <p>We use the public ratings export: per-paper evaluator labels ("Evaluator 1", "Evaluator 2" within each paper), so no one is identifiable and no one can be followed across papers. A few aggregate checks on repeat evaluators used the private database, with names hashed and only counts reported.</p>
 
 <div class="scroll"><table>
-<caption>Coverage. "Share of evaluations" is out of 116. Claims and evidence was added in 2025; real-world relevance was dropped from the current form.</caption>
+<caption>Coverage. "Share of evaluations" is out of 116. Claims and evidence has less historical coverage. The academic and applied forms now collect it alongside a single relevance rating. An entry date alone cannot establish when a question first appeared.</caption>
 <thead><tr><th>Criterion</th><th>Scale</th><th>Ratings</th><th>Share of evaluations</th><th>With a 90% interval</th></tr></thead>
 <tbody>
 <tr><td class="l">Overall</td><td>0–100</td><td>113</td><td>97%</td><td>88%</td></tr>
@@ -185,7 +185,7 @@ footer{font-family:var(--font-ui);font-size:.82rem;color:var(--muted);margin-top
 <ol>
 <li><strong>Missing recent evaluations (now fixed).</strong> When this analysis was first run, the three evaluation packages published since February 2026 had no ratings in the database: evaluations submitted through the new form were stored on our server but never copied into the ratings table. That step now runs nightly, and the 2026 ratings are included in the numbers on this page.</li>
 <li><strong>Impossible intervals (mostly fixed).</strong> Twelve ratings had the midpoint outside the evaluator's own interval or the bounds reversed; seven were data-entry errors and have been corrected against the published evaluations, and five match the published packages, so the error is in the original evaluation. Examples: overall 83 with interval [93, 100]; methods 75 with [88, 33]; a journal tier of 4.0 with interval [25, 5] (probably 2.5). The new form already enforces lower ≤ midpoint ≤ upper, so these come from older entry routes. Fifteen intervals have zero width (five of them "open science 100 [100, 100]").</li>
-<li><strong>Real-world relevance copied from global relevance.</strong> Within an evaluation, the two are identical in 22 of 48 cases entered in 2024, but in 41 of 43 entered in 2025 and all 7 in 2026. The current form has no real-world question, so the import seems to fill it from global relevance. Any analysis that treats them as two questions overstates how similar they are.</li>
+<li><strong>Two relevance fields can represent one judgment.</strong> Within an evaluation, the two are identical in 22 of 48 cases entered in 2024, but in 41 of 43 entered in 2025 and all 7 in 2026. The current forms collect global relevance without a separate real-world rating. Matching historical values could reflect a combined question or a transfer between fields. We need the original form version to tell which applies. Any analysis that treats them as two questions overstates how similar they are.</li>
 <li><strong>Duplicates and split titles (fixed).</strong> 28 rows were exact duplicates from re-entry batches, and two papers appeared under two slightly different titles with one evaluation under each. Both are now corrected in the database; the export also runs automated checks for these problems.</li>
 <li><strong>"Within-rater" correlations in the 2025 post.</strong> The 2025 post computed correlations across papers "within each evaluator", grouping by the evaluator label. Of the seven labels with three or more papers, two were the generic "Evaluator 1" and "Evaluator 2", each covering 14 papers rated by different people. They supplied 56% of the paper observations behind the reported figures.
 <details><summary>What the corrected numbers look like</summary><p>Restricting to the five evaluators who were named (and so genuinely the same person across papers), the headline correlations fall: real-world with global relevance from 0.69 to 0.56, methods with overall from 0.55 to 0.46, logic with overall from 0.55 to 0.47. The same pairs still lead. But this rests on five people with three to seven papers each, so it is very imprecise. The right fix is to run evaluator-level analysis privately with a stable hashed evaluator key, and publish only aggregates.</p></details></li>
@@ -443,7 +443,7 @@ footer{font-family:var(--font-ui);font-size:.82rem;color:var(--muted);margin-top
 <ul>
 <li>Overall moves most with methods, then logic and advancing knowledge. Those three carry about 84% of what the sub-ratings explain.</li>
 <li>The two relevance criteria do correlate with overall (about 0.45 to 0.5) and carry 10 to 15% of the explained share. But once you know a paper's methods, logic and advancing-knowledge ratings, its relevance ratings tell you little more about its overall rating. Relevance overlaps strongly with advancing knowledge, which already asks about global priorities.</li>
-<li>The opposite signs for the two relevance coefficients don't mean anything; they're nearly the same variable (see the copying issue above), and the regression can't separate them. Combining them into one relevance index gives a unique effect of 0.03 [−0.14, 0.19].</li>
+<li>The opposite signs for the two relevance coefficients don't mean anything; they're nearly the same variable (see the overlap between fields above), and the regression can't separate them. Combining them into one relevance index gives a unique effect of 0.03 [−0.14, 0.19].</li>
 <li>Open science barely relates to overall at all.</li>
 </ul>
 
@@ -455,7 +455,7 @@ footer{font-family:var(--font-ui);font-size:.82rem;color:var(--muted);margin-top
 </details>
 
 <figure><img src="fig_correlations.png" alt="Three correlation heatmaps: evaluation level, paper means, and within-paper deviations." loading="lazy">
-<figcaption>Correlations between criteria at three levels. Note: the very high real-world/global-relevance values are inflated by the copying issue described in section 2.</figcaption></figure>
+<figcaption>Correlations between criteria at three levels. Note: the very high real-world/global-relevance values may be inflated by the overlap between fields described in section 2.</figcaption></figure>
 
 <h2 id="measures">Which questions are worth asking</h2>
 
@@ -575,7 +575,7 @@ footer{font-family:var(--font-ui);font-size:.82rem;color:var(--muted);margin-top
 <details><summary>Earlier version and what changed</summary>
 <p>An earlier, Claude-only draft from the same day is archived at <a href="v1/">v1</a>. Main differences:</p>
 <ul>
-<li>The very high correlation between real-world and global relevance (0.89) is largely a copying artifact from 2025 on. v1 treated it as evidence they measure the same thing.</li>
+<li>The very high correlation between real-world and global relevance (0.89) may partly reflect a single response appearing twice. v1 treated it as evidence they measure the same thing.</li>
 <li>"Overall gives zero weight to relevance" is replaced by an explicit decomposition: relevance's unique contribution is near zero, but it carries 10 to 15% of the shared explanatory power.</li>
 <li>v1 suggested making the "should" tier optional. We now recommend keeping both tier questions, and flag that the overlap in answers may partly be a data artifact.</li>
 <li>"Calibration" of intervals is now called cross-evaluator coverage, with the benchmark explained step by step.</li>
